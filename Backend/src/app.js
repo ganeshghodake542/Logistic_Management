@@ -4,6 +4,8 @@ const cookieParser = require("cookie-parser");
 const userRoute = require("../src/routes/user.route");
 const cors = require("cors");
 const userAuth = require("../src/middlewares/auth.middleware");
+const companyRoute = require("./routes/company.route");
+
 
 
 app.use(express.json());
@@ -24,6 +26,7 @@ app.use(express.urlencoded({ extended: true }));
 
 
 app.use("/api/user", userRoute);
+app.use("/api/company", companyRoute);
 
 
 module.exports =app;

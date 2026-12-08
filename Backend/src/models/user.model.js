@@ -7,7 +7,7 @@ const userSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-    
+
     email: {
       type: String,
       required: true,
@@ -20,14 +20,20 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       minlength: 6,
-      select: false, // never return password by default on queries
+      select: false, 
     },
 
     role: {
       type: String,
-      enum: ['admin', 'customer', 'driver'],
+      enum: ["customer", "driver", "owner", "super_admin"],
       required: true,
-      default: 'customer',
+      default: "customer",
+    },
+
+    company: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Company",
+      default: null,
     },
 
     phone: {
@@ -39,8 +45,13 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
-  }, { timestamps: true })
 
+    refreshToken: {
+      type: String,
+      select: false,
+    },
+  },
+  { timestamps: true }
+);
 
-
-module.exports = mongoose.model("User", userSchema)
+module.exports = mongoose.model("User", userSchema);

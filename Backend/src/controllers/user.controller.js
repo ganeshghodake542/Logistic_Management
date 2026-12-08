@@ -4,31 +4,31 @@ const bcrypt = require("bcryptjs");
 
 
 const register = async (req, res) => {
-    const { email, name, password, role ,phone} = req.body;
+    const { email, name, password, role, phone } = req.body;
 
 
     try {
-        if (!name || !email || !password || !role ) {
+        if (!name || !email || !password || !role) {
             return res.json({
                 success: false,
-                message: "All feild are required"
+                message: "All field are required"
             })
         }
 
 
-        const allowedRoles = ["admin", "customer", "driver"];
+        const allowedRoles = ["super_admin", "owner", "customer", "driver"];
         if (!allowedRoles.includes(role)) {
             return res.json({ success: false, message: "Invalid role" });
         }
 
-        
+
 
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
             return res.json({
                 success: false,
-                message: " Email already exist"
+                message: "Email already exist"
             })
         }
 
@@ -58,7 +58,7 @@ const register = async (req, res) => {
                 name: user.name,
                 email: user.email,
                 role: user.role,
-                number : user.phone
+                number: user.phone
             }
         })
 
@@ -82,11 +82,11 @@ const login = async (req, res) => {
         if (!email || !password) {
             return res.json({
                 success: false,
-                message: " Email and passeword is required ",
+                message: "Email and password is required",
             })
         }
 
-const user = await User.findOne({ email }).select("+password");
+        const user = await User.findOne({ email }).select("+password");
         if (!user) {
             return res.json({
                 success: false,
@@ -119,7 +119,7 @@ const user = await User.findOne({ email }).select("+password");
                 name: user.name,
                 email: user.email,
                 role: user.role,
-                number : user.phone
+                number: user.phone
             }
         })
 
@@ -149,7 +149,10 @@ const logout = async (req, res) => {
 
 const me = async (req, res) => {
     try {
-        const user = await User.findById(req.user.id).select("-password");
+        const user = await User.findById(req.user.id)
+            .select("-password")
+            .populate("companyId", "name status");
+            
         if (!user) {
             return res.json({
                 success: false,

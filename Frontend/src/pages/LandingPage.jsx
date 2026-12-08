@@ -75,17 +75,6 @@ const LandingPage = () => {
 
           </div>
 
-          {/* right dashboard */}
-
-          {/* <div className='relative'>
-              <div className='absolute -inset-3 bg-[#3A2415] rounded-[28px] translate-x-4 translate-y-4 -z-10'>
-                <div className='bg-white rounded[24px] shadow-xl border border-[#EFE0C8] overflow-hidden flex'>
-
-                </div>
-              </div>
-
-            </div> */}
-
 
           <div className="relative">
             <div className="absolute -inset-3 bg-[#3A2415] rounded-[28px] translate-x translate-y-4 -z-10" />
@@ -100,7 +89,7 @@ const LandingPage = () => {
       </section>
 
       <section className='px-6 sm:px-10 pb-20'>
-        <div className='max-w-7xl max-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-6'>
+        <div className='max-w-7xl max-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:overflow-x-hidden pl-8'>
           {
             features.map(({ icon: Icon, title, desc }) => (
               <div key={title} className='bg-white border border-[#EFE0C8] rounded-2xl p-6 relative'>
