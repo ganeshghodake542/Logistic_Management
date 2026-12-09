@@ -1,7 +1,7 @@
 import React from 'react'
 import { Routes, Route } from "react-router-dom"
 import { AuthProvider } from "./contexts/AuthContext"
-import AuthPage from './pages/authPage'
+import AuthPage from './pages/AuthPage'
 import LandingPage from './pages/LandingPage'
 
 const App = () => {

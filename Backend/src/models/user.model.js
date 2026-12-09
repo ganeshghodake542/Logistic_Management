@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       minlength: 6,
-      select: false, 
+      select: false,
     },
 
     role: {
@@ -50,8 +50,16 @@ const userSchema = new mongoose.Schema(
       type: String,
       select: false,
     },
+
+    licenseNumber: {
+      type: String,
+      trim: true
+    },
+
   },
+
   { timestamps: true }
+  
 );
 
 module.exports = mongoose.model("User", userSchema);

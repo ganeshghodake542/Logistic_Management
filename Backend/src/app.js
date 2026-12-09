@@ -28,5 +28,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/user", userRoute);
 app.use("/api/company", companyRoute);
 
+app.use("/api/vehicles", require("./routes/vehicle.route"));
+app.use("/api/drivers", require("./routes/driver.route"));
+
 
 module.exports =app;
