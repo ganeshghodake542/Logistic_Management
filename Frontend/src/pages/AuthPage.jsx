@@ -78,8 +78,8 @@ const AuthPage = () => {
                         key={r}
                         onClick={() => onChange(val)}
                         className={`rounded-lg border px-3.5 py-2.5 text-sm font-medium transition ${active
-                                ? "border-[#5C3A21] bg-[#F1E2CF] text-[#3E2A18]"
-                                : "border-[#E4D3C1] text-[#8A6A54] hover:bg-[#FBF4EC]"
+                            ? "border-[#5C3A21] bg-[#F1E2CF] text-[#3E2A18]"
+                            : "border-[#E4D3C1] text-[#8A6A54] hover:bg-[#FBF4EC]"
                             }`}
                     >
                         {r}
@@ -236,6 +236,12 @@ const AuthPage = () => {
                                         className="font-semibold text-[#C17F42] hover:text-[#5C3A21]"
                                     >
                                         Login
+                                    </button>
+                                </p>
+                                <p className="text-center text-sm text-[#8A6A54]">
+                                    Own a logistics company?{" "}
+                                    <button type="button" onClick={() => navigate("/register-company")} className="font-semibold text-[#C17F42] hover:text-[#5C3A21]">
+                                        Register here
                                     </button>
                                 </p>
                             </form>
